@@ -95,8 +95,9 @@ test("server-renders the Accountant Services homepage", async () => {
   assert.match(html, /<nav class="mobile-panel" id="mobile-navigation"/i);
   assert.match(html, /Clearer numbers\./i);
   assert.match(html, /Stronger decisions\./i);
-  assert.match(html, /class="credibility-marquee"/i);
-  assert.match(html, /class="credibility-track"/i);
+  assert.match(html, /Industries We Support/);
+  for (const industry of ["Health &amp; Social Care", "IT &amp; Technology", "Hair, Beauty &amp; Wellness", "Retail &amp; E-commerce", "Logistics &amp; Courier Services", "Cleaning &amp; Facilities Services", "Consultancy &amp; Professional Services"]) assert.ok(html.includes(industry));
+  assert.doesNotMatch(html, /Built for the way UK businesses work|class="credibility-marquee"/);
   assert.match(html, /Bookkeeping/i);
   assert.match(html, /Payroll Services/i);
   assert.match(html, /Year-End Accounts &amp; Corporation Tax/i);

@@ -10,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 const serviceGlyphs = ["01", "02", "03", "04"];
+const industries = ["Health & Social Care", "IT & Technology", "Hair, Beauty & Wellness", "Retail & E-commerce", "Logistics & Courier Services", "Cleaning & Facilities Services", "Consultancy & Professional Services"];
 const homepageServices = ["virtual-finance-director", "book-keeping", "payroll-services"]
   .map((slug) => visibleServices.find((service) => service.slug === slug)!);
 
@@ -74,17 +75,14 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="credibility-strip">
-        <div className="page-shell credibility-inner">
-          <p>Built for the way UK businesses work</p>
-          <div className="credibility-marquee" aria-label="Professional business support credentials">
-            <div className="credibility-track">
-              <div className="credibility-group">
-                <span className="wordmark">COMPANIES HOUSE</span><span className="wordmark hmrc">HM Revenue<br />& Customs</span><span className="wordmark ico">UK<br /><small>BUSINESS</small></span><span className="wordmark secure">Clear scope · Secure contact</span>
-              </div>
-              <div className="credibility-group" aria-hidden="true">
-                <span className="wordmark">COMPANIES HOUSE</span><span className="wordmark hmrc">HM Revenue<br />& Customs</span><span className="wordmark ico">UK<br /><small>BUSINESS</small></span><span className="wordmark secure">Clear scope · Secure contact</span>
-              </div>
+      <section className="industries-section" aria-labelledby="industries-title">
+        <div className="page-shell">
+          <h2 id="industries-title">Industries We Support</h2>
+          <div className="industries-marquee">
+            <div className="industries-track">
+              {[false, true].map(duplicate => <ul className="industries-list" key={String(duplicate)} aria-hidden={duplicate ? true : undefined}>
+                {industries.map(industry => <li key={industry}>{industry}</li>)}
+              </ul>)}
             </div>
           </div>
         </div>
