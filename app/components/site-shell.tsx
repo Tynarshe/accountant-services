@@ -33,6 +33,7 @@ export function Header() {
             <ServicesMenu />
             <a href="/who-we-help">Who We Help</a>
             <a href="/blog">Blog</a>
+            <a href="/reviews">Reviews</a>
             <QuotationLink className="header-quote-link">Get a quotation <UpRightArrow /></QuotationLink>
           </nav>
           <MobileNav />
@@ -67,6 +68,7 @@ export function Footer() {
             <a href="/additional-services">All services</a>
             <a href="/blog">Blog</a>
             <a href="/privacy-policy">Privacy</a>
+            <a href="/reviews">Leave a review</a>
           </div>
           <div>
             <h3>Talk to us</h3>

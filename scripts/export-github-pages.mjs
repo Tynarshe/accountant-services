@@ -43,6 +43,7 @@ const routes = [
   "/who-we-help",
   "/blog",
   "/contact",
+  "/reviews",
   "/privacy-policy",
   "/terms-conditions",
 ];

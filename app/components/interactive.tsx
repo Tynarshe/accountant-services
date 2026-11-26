@@ -155,6 +155,7 @@ export function MobileNav() {
         </section>)}
 
         <div className="mobile-menu-footer">
+          <a className="button button-accent" href={sitePath("/reviews")} onClick={closeMenu}>Leave a review</a>
           <div className="mobile-menu-contact">
             <a href="tel:01182077207"><span>Call</span><strong>0118 207 7207</strong></a>
             <a href="mailto:office@accountantservices.org.uk"><span>Email</span><strong>office@accountantservices.org.uk</strong></a>

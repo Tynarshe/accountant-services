@@ -1,6 +1,22 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
+test("reviews page submits to the configured Formspree endpoint with clear disclosure", async () => {
+  const response = await render("/reviews");
+  assert.equal(response.status, 200);
+  const html = await response.text();
+  assert.match(html, /action="https:\/\/formspree.io\/f\/mvkaybve" method="post"/);
+  assert.match(html, /sent securely through Formspree/);
+  assert.match(html, /will not appear publicly automatically/);
+  assert.match(html, /Send your review/);
+  assert.doesNotMatch(html, /Local preview only|Preview your review/);
+  for (const name of ["name", "company", "review", "permission"]) assert.match(html, new RegExp(`name="${name}"`));
+  assert.equal((html.match(/type="radio"/g) ?? []).length, 5);
+  assert.match(html, /<input type="checkbox" name="permission"\/>/);
+  const home = await (await render("/")).text();
+  assert.ok((home.match(/href="\/reviews"/g) ?? []).length >= 3);
+});
+
 test("navigation uses service lists and the office email", async () => {
   for (const route of ["/", "/contact", "/virtual-finance-director"]) {
     const html = await (await render(route)).text();
